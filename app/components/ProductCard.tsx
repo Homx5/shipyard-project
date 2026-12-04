@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { Product } from "../data/products";
 
+
 // The card takes one typed product as a pro
 export default function ProductCard({ product }: { product: Product }) {
     return (
