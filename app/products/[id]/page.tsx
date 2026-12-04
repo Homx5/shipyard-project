@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export async function generateMetadata({
     params,
-}: {
-    params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+}:
+
+    {
+        params: Promise<{ id: string }>;
+    }): Promise<Metadata> {
     const { id } = await params;
     const product = getProduct(id);
 
@@ -35,6 +38,7 @@ export function generateStaticParams() {
 
 
 export default async function ProductPage({
+
     params,
 }: {
     params: Promise<{ id: string }>;
@@ -54,8 +58,14 @@ export default async function ProductPage({
             <Link href="/" className="back-link">← Back to catalog</Link>
 
             <article className="detail">
-                <div className="detail-art" style={{ background: product.accent }}>
-                    <span className="detail-emoji">{product.emoji}</span>
+                <div className="detail-art">
+                    <Image
+                        src={product.image}
+                        alt={product.name}
+                        width={720}
+                        height={540}
+                        priority
+                    />
                 </div>
                 <div className="detail-body">
                     <span className="card-category">{product.category}</span>
@@ -73,5 +83,7 @@ export default async function ProductPage({
                 </div>
             </article>
         </main>
+
     );
 }
+
