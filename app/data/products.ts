@@ -9,6 +9,7 @@ export interface Product {
     accent: string; // card art background color
     description: string;
     specs: string[];
+    image: string;
 }
 
 export const products: Product[] = [
@@ -23,6 +24,7 @@ export const products: Product[] = [
         description:
             "A lightweight daily trainer with a springy foam midsole and a breathable knit upper.",
         specs: ["Knit upper", "Foam midsole", "320g per shoe", "Unisex sizing"],
+        image: "/products/shoe.webp",
     },
     {
         id: "pulse-buds",
@@ -35,6 +37,7 @@ export const products: Product[] = [
         description:
             "Compact earbuds with active noise cancellation and an eight-hour battery.",
         specs: ["Active noise cancel", "8h battery", "USB-C case", "IPX4 sweatproof"],
+        image: "/products/hearphones.webp",
     },
     // Add a few more of your own: aim for 6 to 8 products across the categories.
 ];

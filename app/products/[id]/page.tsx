@@ -1,19 +1,53 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+import dynamic from "next/dynamic";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+    const { id } = await params;
+    const product = getProduct(id);
+
+    if (!product) {
+        return { title: "Product not found | ShipYard" };
+    }
+
+    return {
+        title: `${product.name} | ShipYard`,
+        description: product.tagline,
+    };
+}
+
+const Reviews = dynamic(() => import("./Reviews"), {
+    loading: () => <p>Loading reviews…</p>,
+});
 
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
-    return products.map((product) => ({ id: product.id }));
+    return products.map((product) => ({
+        id: product.id,
+    }));
 }
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-    const product = getProduct(params.id);
+
+export default async function ProductPage({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}) {
+    const { id } = await params;
+    const product = getProduct(id);
 
     // If the id in the URL matches no product, show the 404 page.
     if (!product) {
         notFound();
     }
+
+    // ...keep the rest of your return JSX below
 
     return (
         <main className="container">
